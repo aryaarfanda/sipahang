@@ -1,11 +1,22 @@
 # Environment & Secrets
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+cookies.txt
+*.bak
 
-# Logs & Temporary files
+# Logs, Dumps & Temporary files
 storage/logs/*.log
 storage/temporary/*
 !storage/logs/.gitkeep
 !storage/temporary/.gitkeep
+*.log
+*.sql.gz
+*.dump
 
 # Python
 python-service/.venv/

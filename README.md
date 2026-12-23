@@ -41,7 +41,7 @@ Pastikan MySQL/MariaDB di XAMPP sudah berjalan, lalu jalankan di terminal dari f
 
 ```powershell
 C:\xampp\php\php.exe scripts\setup_db.php
-C:\xampp\php\php.exe scripts\create_admin.php --username=admin --password=Admin@2026! --name="Administrator Penelitian"
+C:\xampp\php\php.exe scripts\create_admin.php --username=admin --password="<PASSWORD_KUAT_MIN_8_KARAKTER>" --name="Administrator Penelitian"
 ```
 
 > **Opsional (untuk pengujian sistem saja, BUKAN data penelitian aktual):**

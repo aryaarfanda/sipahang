@@ -13,11 +13,17 @@ require_once $root . '/app/core/Database.php';
 
 $options = getopt('', ['username::', 'password::', 'name::']);
 $username = trim((string) ($options['username'] ?? 'admin'));
-$password = (string) ($options['password'] ?? 'Admin@2026!');
+$password = (string) ($options['password'] ?? '');
 $namaLengkap = trim((string) ($options['name'] ?? 'Administrator Penelitian'));
 
-if ($username === '' || strlen($password) < 6) {
-    fwrite(STDERR, "[ERROR] Username wajib diisi dan password minimal 6 karakter.\n");
+if ($password === '') {
+    fwrite(STDERR, "[ERROR] Wajib menyertakan argumen --password=\"<PasswordKuatMinimal8Karakter>\".\n");
+    fwrite(STDERR, "Contoh: php scripts/create_admin.php --username=admin --password=\"GantiPasswordAnda123!\"\n");
+    exit(1);
+}
+
+if ($username === '' || strlen($password) < 8) {
+    fwrite(STDERR, "[ERROR] Username wajib diisi dan password minimal 8 karakter.\n");
     exit(1);
 }
 
