@@ -1,0 +1,22 @@
+# Environment & Secrets
+.env
+
+# Logs & Temporary files
+storage/logs/*.log
+storage/temporary/*
+!storage/logs/.gitkeep
+!storage/temporary/.gitkeep
+
+# Python
+python-service/.venv/
+python-service/venv/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+

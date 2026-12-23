@@ -1,0 +1,105 @@
+.table-responsive-dark {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.table-dark-custom {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.table-dark-custom thead th {
+    background-color: var(--bg-surface);
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-color);
+    white-space: nowrap;
+}
+
+.table-dark-custom tbody td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border-subtle);
+    vertical-align: middle;
+    color: var(--text-secondary);
+}
+
+.table-dark-custom tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-dark-custom tbody tr:hover td {
+    background-color: rgba(36, 50, 71, 0.55);
+}
+
+.td-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.td-primary {
+    color: var(--text-primary) !important;
+    font-weight: 500;
+}
+
+.table-toolbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.filter-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.pagination-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    margin-top: 10px;
+    border-top: 1px solid var(--border-color);
+    font-size: 12.5px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pagination-links {
+    display: flex;
+    gap: 6px;
+}
+
+.page-link-btn {
+    padding: 6px 11px;
+    border-radius: 7px;
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-surface);
+    color: var(--text-secondary);
+    font-size: 12.5px;
+    font-weight: 500;
+}
+
+.page-link-btn:hover {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.page-link-btn.active {
+    background-color: var(--primary-solid);
+    border-color: var(--primary-solid);
+    color: var(--text-primary);
+}
+

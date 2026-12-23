@@ -1,0 +1,14 @@
+# Python Processing Service Dependencies
+# HTTP server menggunakan Python stdlib (http.server.ThreadingHTTPServer)
+# sehingga tidak memerlukan instalasi framework web tambahan untuk lingkungan lokal.
+
+prophet>=1.1.5
+pandas>=2.0.0
+numpy>=1.24.0
+statsmodels>=0.14.0
+scipy>=1.10.0
+
+# Opsional untuk produksi WSGI bila diperlukan:
+# flask>=3.0.0
+# gunicorn>=21.2.0
+

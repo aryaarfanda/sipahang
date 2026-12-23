@@ -1,0 +1,60 @@
+:root {
+    /* Backgrounds */
+    --bg-primary: #0B0F19;
+    --bg-surface: #111827;
+    --bg-elevated: #1E293B;
+    --bg-hover: #243247;
+
+    /* Border */
+    --border-color: #263244;
+    --border-subtle: rgba(148, 163, 184, 0.14);
+
+    /* Brand */
+    --primary: #6366F1;
+    --primary-solid: #4F46E5;
+    --primary-hover: #4338CA;
+    --primary-soft: rgba(99, 102, 241, 0.14);
+    --secondary: #8B5CF6;
+
+    /* Status */
+    --success: #10B981;
+    --success-soft: rgba(16, 185, 129, 0.14);
+    --warning: #F59E0B;
+    --warning-soft: rgba(245, 158, 11, 0.14);
+    --danger: #EF4444;
+    --danger-soft: rgba(239, 68, 68, 0.14);
+    --info: #38BDF8;
+    --info-soft: rgba(56, 189, 248, 0.14);
+
+    /* Text (WCAG AA contrast tuned for #1E293B / #111827) */
+    --text-primary: #F8FAFC;
+    --text-secondary: #CBD5E1;
+    --text-muted: #94A3B8;
+
+    /* Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-pill: 999px;
+
+    /* Spacing (4px base) */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 12px;
+    --space-lg: 16px;
+    --space-xl: 24px;
+    --space-2xl: 32px;
+
+    /* Layout */
+    --sidebar-width: 256px;
+    --sidebar-collapsed-width: 78px;
+    --topbar-height: 68px;
+
+    /* Shadow */
+    --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.22);
+
+    /* Transition */
+    --transition-fast: 160ms ease;
+    --transition-normal: 220ms ease;
+}
+
