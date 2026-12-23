@@ -63,11 +63,11 @@ class Commodity extends Model
 
     public function create(string $nama, string $satuan, string $deskripsi, string $status): int
     {
-        $stmt = $this->db->prepare(
-            'INSERT INTO tb_komoditas (nama_komoditas, satuan, deskripsi, status) VALUES (:n, :s, :d, :st)'
+        return $this->insertAndGetId(
+            'INSERT INTO tb_komoditas (nama_komoditas, satuan, deskripsi, status) VALUES (:n, :s, :d, :st)',
+            ['n' => $nama, 's' => $satuan, 'd' => $deskripsi, 'st' => $status],
+            'id_komoditas'
         );
-        $stmt->execute(['n' => $nama, 's' => $satuan, 'd' => $deskripsi, 'st' => $status]);
-        return (int) $this->db->lastInsertId();
     }
 
     public function update(int $id, string $nama, string $satuan, string $deskripsi, string $status): bool

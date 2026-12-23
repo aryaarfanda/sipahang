@@ -29,7 +29,7 @@ def _load_env_file():
 _load_env_file()
 
 API_HOST = os.environ.get("PYTHON_HOST", "127.0.0.1")
-API_PORT = int(os.environ.get("PYTHON_PORT", "5000"))
+API_PORT = int(os.environ.get("PORT", os.environ.get("PYTHON_PORT", "5000")))
 API_TOKEN = os.environ.get("PYTHON_API_TOKEN", "")
 MAX_BODY_BYTES = 10 * 1024 * 1024
 

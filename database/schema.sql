@@ -194,3 +194,12 @@ CREATE TABLE IF NOT EXISTS `tb_prophet_forecasts` (
     CONSTRAINT `chk_forecast_periode_awal_bulan` CHECK (DAYOFMONTH(`periode`) = 1)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- 11. Penyimpanan Sesi PHP (Opsional untuk Deployment Stateless)
+CREATE TABLE IF NOT EXISTS `tb_sessions` (
+    `id` VARCHAR(128) NOT NULL,
+    `payload` MEDIUMTEXT NOT NULL,
+    `last_activity` BIGINT NOT NULL,
+    PRIMARY KEY (`id`),
+    KEY `idx_sessions_last_activity` (`last_activity`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+

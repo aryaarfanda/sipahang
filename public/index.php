@@ -33,7 +33,11 @@ spl_autoload_register(static function (string $class) use ($root): void {
     }
 });
 
-Auth::startSession((string) $appConfig['session_name'], (int) $appConfig['session_lifetime']);
+Auth::startSession(
+    (string) $appConfig['session_name'],
+    (int) $appConfig['session_lifetime'],
+    (string) ($appConfig['session_driver'] ?? 'file')
+);
 
 $router = new Router();
 

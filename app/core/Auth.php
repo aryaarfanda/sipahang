@@ -4,14 +4,20 @@ declare(strict_types=1);
 
 class Auth
 {
-    public static function startSession(string $name, int $lifetime): void
+    public static function startSession(string $name, int $lifetime, string $driver = 'file'): void
     {
         if (session_status() === PHP_SESSION_ACTIVE) {
             return;
         }
 
+        if ($driver === 'database' && class_exists('DbSessionHandler')) {
+            $handler = new DbSessionHandler();
+            session_set_save_handler($handler, true);
+        }
+
         session_name($name);
-        $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+        $forwardedProto = strtolower((string) ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? ''));
+        $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || $forwardedProto === 'https';
 
         session_set_cookie_params([
             'lifetime' => $lifetime,

@@ -66,11 +66,11 @@ class Inflation extends Model
 
     public function create(string $periode, float $nilai, string $sumber): int
     {
-        $stmt = $this->db->prepare(
-            'INSERT INTO tb_inflasi (periode, nilai_inflasi, sumber_data) VALUES (:p, :v, :s)'
+        return $this->insertAndGetId(
+            'INSERT INTO tb_inflasi (periode, nilai_inflasi, sumber_data) VALUES (:p, :v, :s)',
+            ['p' => $periode, 'v' => $nilai, 's' => $sumber],
+            'id_inflasi'
         );
-        $stmt->execute(['p' => $periode, 'v' => $nilai, 's' => $sumber]);
-        return (int) $this->db->lastInsertId();
     }
 
     public function update(int $id, string $periode, float $nilai, string $sumber): bool
@@ -92,7 +92,9 @@ class Inflation extends Model
         $clauses = [];
         $params = [];
         if ($search !== '') {
-            $clauses[] = '(sumber_data LIKE :q OR DATE_FORMAT(periode, "%Y-%m") LIKE :q2)';
+            $like = $this->likeOp();
+            $ym = $this->periodYmExpr('periode');
+            $clauses[] = "(sumber_data {$like} :q OR {$ym} {$like} :q2)";
             $params['q'] = '%' . $search . '%';
             $params['q2'] = '%' . $search . '%';
         }

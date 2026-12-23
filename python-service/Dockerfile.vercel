@@ -1,0 +1,26 @@
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHON_HOST=0.0.0.0 \
+    PORT=80
+
+# Toolchain minimal untuk dependensi numerik / Prophet (cmdstanpy) bila wheel butuh kompilasi
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        build-essential \
+        curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY requirements.txt ./
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir -r requirements.txt
+
+COPY app ./app
+COPY main.py ./
+
+EXPOSE 80
+
+CMD ["python", "main.py"]
+

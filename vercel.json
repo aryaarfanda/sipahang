@@ -1,0 +1,32 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "web": {
+      "runtime": "container",
+      "root": ".",
+      "entrypoint": "Dockerfile.vercel",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "python-api",
+          "format": "url",
+          "env": "PYTHON_API_URL"
+        }
+      ]
+    },
+    "python-api": {
+      "runtime": "container",
+      "root": "python-service",
+      "entrypoint": "Dockerfile.vercel"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "web"
+      }
+    }
+  ]
+}
+

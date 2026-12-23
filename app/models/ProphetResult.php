@@ -6,7 +6,7 @@ class ProphetResult extends Model
 {
     public function saveSummary(int $runId, array $summary): int
     {
-        $stmt = $this->db->prepare(
+        return $this->insertAndGetId(
             'INSERT INTO tb_prophet_results
                 (id_run, mae, rmse, mape, kategori_akurasi,
                  training_start, training_end, testing_start, testing_end,
@@ -14,22 +14,22 @@ class ProphetResult extends Model
              VALUES
                 (:id_run, :mae, :rmse, :mape, :kategori_akurasi,
                  :training_start, :training_end, :testing_start, :testing_end,
-                 :forecast_period, :interpretasi)'
+                 :forecast_period, :interpretasi)',
+            [
+                'id_run' => $runId,
+                'mae' => $summary['mae'],
+                'rmse' => $summary['rmse'],
+                'mape' => $summary['mape'],
+                'kategori_akurasi' => $summary['kategori_akurasi'] ?? null,
+                'training_start' => $summary['training_start'] ?? null,
+                'training_end' => $summary['training_end'] ?? null,
+                'testing_start' => $summary['testing_start'] ?? null,
+                'testing_end' => $summary['testing_end'] ?? null,
+                'forecast_period' => (int) $summary['forecast_period'],
+                'interpretasi' => $summary['interpretasi'] ?? '',
+            ],
+            'id_prophet'
         );
-        $stmt->execute([
-            'id_run' => $runId,
-            'mae' => $summary['mae'],
-            'rmse' => $summary['rmse'],
-            'mape' => $summary['mape'],
-            'kategori_akurasi' => $summary['kategori_akurasi'] ?? null,
-            'training_start' => $summary['training_start'] ?? null,
-            'training_end' => $summary['training_end'] ?? null,
-            'testing_start' => $summary['testing_start'] ?? null,
-            'testing_end' => $summary['testing_end'] ?? null,
-            'forecast_period' => (int) $summary['forecast_period'],
-            'interpretasi' => $summary['interpretasi'] ?? '',
-        ]);
-        return (int) $this->db->lastInsertId();
     }
 
     public function saveForecastRows(int $prophetId, array $rows, string $tipe = 'forecast'): void

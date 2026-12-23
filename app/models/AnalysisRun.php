@@ -6,32 +6,32 @@ class AnalysisRun extends Model
 {
     public function create(array $data): int
     {
-        $stmt = $this->db->prepare(
+        return $this->insertAndGetId(
             'INSERT INTO tb_analysis_runs
                 (id_user, id_komoditas, jenis_analisis, periode_mulai, periode_akhir,
                  jumlah_observasi, parameter, dataset_hash, status, waktu_mulai)
              VALUES
                 (:id_user, :id_komoditas, :jenis_analisis, :periode_mulai, :periode_akhir,
-                 :jumlah_observasi, :parameter, :dataset_hash, :status, NOW())'
+                 :jumlah_observasi, :parameter, :dataset_hash, :status, CURRENT_TIMESTAMP)',
+            [
+                'id_user' => $data['id_user'],
+                'id_komoditas' => $data['id_komoditas'],
+                'jenis_analisis' => $data['jenis_analisis'],
+                'periode_mulai' => $data['periode_mulai'],
+                'periode_akhir' => $data['periode_akhir'],
+                'jumlah_observasi' => $data['jumlah_observasi'],
+                'parameter' => json_encode($data['parameter'] ?? [], JSON_UNESCAPED_UNICODE),
+                'dataset_hash' => $data['dataset_hash'],
+                'status' => $data['status'] ?? 'processing',
+            ],
+            'id_run'
         );
-        $stmt->execute([
-            'id_user' => $data['id_user'],
-            'id_komoditas' => $data['id_komoditas'],
-            'jenis_analisis' => $data['jenis_analisis'],
-            'periode_mulai' => $data['periode_mulai'],
-            'periode_akhir' => $data['periode_akhir'],
-            'jumlah_observasi' => $data['jumlah_observasi'],
-            'parameter' => json_encode($data['parameter'] ?? [], JSON_UNESCAPED_UNICODE),
-            'dataset_hash' => $data['dataset_hash'],
-            'status' => $data['status'] ?? 'processing',
-        ]);
-        return (int) $this->db->lastInsertId();
     }
 
     public function markSuccess(int $runId): void
     {
         $stmt = $this->db->prepare(
-            "UPDATE tb_analysis_runs SET status = 'success', pesan_error = NULL, waktu_selesai = NOW() WHERE id_run = :id"
+            "UPDATE tb_analysis_runs SET status = 'success', pesan_error = NULL, waktu_selesai = CURRENT_TIMESTAMP WHERE id_run = :id"
         );
         $stmt->execute(['id' => $runId]);
     }
@@ -39,7 +39,7 @@ class AnalysisRun extends Model
     public function markFailed(int $runId, string $error): void
     {
         $stmt = $this->db->prepare(
-            "UPDATE tb_analysis_runs SET status = 'failed', pesan_error = :err, waktu_selesai = NOW() WHERE id_run = :id"
+            "UPDATE tb_analysis_runs SET status = 'failed', pesan_error = :err, waktu_selesai = CURRENT_TIMESTAMP WHERE id_run = :id"
         );
         $stmt->execute(['err' => mb_substr($error, 0, 2000), 'id' => $runId]);
     }
@@ -136,11 +136,11 @@ class AnalysisRun extends Model
             $params['cid'] = $commodityId;
         }
         if ($from !== null) {
-            $clauses[] = 'DATE(r.created_at) >= :from';
+            $clauses[] = 'CAST(r.created_at AS DATE) >= :from';
             $params['from'] = $from;
         }
         if ($to !== null) {
-            $clauses[] = 'DATE(r.created_at) <= :to';
+            $clauses[] = 'CAST(r.created_at AS DATE) <= :to';
             $params['to'] = $to;
         }
         return [$clauses ? 'WHERE ' . implode(' AND ', $clauses) : '', $params];

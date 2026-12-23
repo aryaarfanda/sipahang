@@ -90,11 +90,11 @@ class Solar extends Model
 
     public function create(string $periode, string $jenis, float $harga, string $sumber): int
     {
-        $stmt = $this->db->prepare(
-            'INSERT INTO tb_solar (periode, jenis_bbm, harga, sumber_data) VALUES (:p, :j, :h, :s)'
+        return $this->insertAndGetId(
+            'INSERT INTO tb_solar (periode, jenis_bbm, harga, sumber_data) VALUES (:p, :j, :h, :s)',
+            ['p' => $periode, 'j' => $jenis, 'h' => $harga, 's' => $sumber],
+            'id_solar'
         );
-        $stmt->execute(['p' => $periode, 'j' => $jenis, 'h' => $harga, 's' => $sumber]);
-        return (int) $this->db->lastInsertId();
     }
 
     public function update(int $id, string $periode, string $jenis, float $harga, string $sumber): bool
@@ -116,7 +116,9 @@ class Solar extends Model
         $clauses = [];
         $params = [];
         if ($search !== '') {
-            $clauses[] = '(jenis_bbm LIKE :q OR sumber_data LIKE :q2 OR DATE_FORMAT(periode, "%Y-%m") LIKE :q3)';
+            $like = $this->likeOp();
+            $ym = $this->periodYmExpr('periode');
+            $clauses[] = "(jenis_bbm {$like} :q OR sumber_data {$like} :q2 OR {$ym} {$like} :q3)";
             $params['q'] = '%' . $search . '%';
             $params['q2'] = '%' . $search . '%';
             $params['q3'] = '%' . $search . '%';

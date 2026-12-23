@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+storage/logs/*.log
+storage/temporary/*
+!storage/logs/.gitkeep
+!storage/temporary/.gitkeep
+project-documentation
+start-python.bat
+*.log
+*.bak
+cookies.txt
+

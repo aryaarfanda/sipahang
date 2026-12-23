@@ -191,11 +191,11 @@ class CommodityPrice extends Model
 
     public function create(int $commodityId, string $periode, float $harga, string $sumber): int
     {
-        $stmt = $this->db->prepare(
-            'INSERT INTO tb_harga_pokok (id_komoditas, periode, harga, sumber_data) VALUES (:k, :p, :h, :s)'
+        return $this->insertAndGetId(
+            'INSERT INTO tb_harga_pokok (id_komoditas, periode, harga, sumber_data) VALUES (:k, :p, :h, :s)',
+            ['k' => $commodityId, 'p' => $periode, 'h' => $harga, 's' => $sumber],
+            'id_harga'
         );
-        $stmt->execute(['k' => $commodityId, 'p' => $periode, 'h' => $harga, 's' => $sumber]);
-        return (int) $this->db->lastInsertId();
     }
 
     public function update(int $id, int $commodityId, string $periode, float $harga, string $sumber): bool
@@ -226,11 +226,17 @@ class CommodityPrice extends Model
 
     public function upsert(int $commodityId, string $periode, float $harga, string $sumber): bool
     {
-        $stmt = $this->db->prepare(
-            'INSERT INTO tb_harga_pokok (id_komoditas, periode, harga, sumber_data)
-             VALUES (:k, :p, :h, :s)
-             ON DUPLICATE KEY UPDATE harga = VALUES(harga), sumber_data = VALUES(sumber_data)'
-        );
+        if ($this->isPgsql) {
+            $sql = 'INSERT INTO tb_harga_pokok (id_komoditas, periode, harga, sumber_data)
+                    VALUES (:k, :p, :h, :s)
+                    ON CONFLICT (id_komoditas, periode)
+                    DO UPDATE SET harga = EXCLUDED.harga, sumber_data = EXCLUDED.sumber_data';
+        } else {
+            $sql = 'INSERT INTO tb_harga_pokok (id_komoditas, periode, harga, sumber_data)
+                    VALUES (:k, :p, :h, :s)
+                    ON DUPLICATE KEY UPDATE harga = VALUES(harga), sumber_data = VALUES(sumber_data)';
+        }
+        $stmt = $this->db->prepare($sql);
         return $stmt->execute(['k' => $commodityId, 'p' => $periode, 'h' => $harga, 's' => $sumber]);
     }
 
@@ -243,7 +249,9 @@ class CommodityPrice extends Model
             $params['cid'] = $commodityId;
         }
         if ($search !== '') {
-            $clauses[] = '(k.nama_komoditas LIKE :q OR h.sumber_data LIKE :q2 OR DATE_FORMAT(h.periode, "%Y-%m") LIKE :q3)';
+            $like = $this->likeOp();
+            $ym = $this->periodYmExpr('h.periode');
+            $clauses[] = "(k.nama_komoditas {$like} :q OR h.sumber_data {$like} :q2 OR {$ym} {$like} :q3)";
             $params['q'] = '%' . $search . '%';
             $params['q2'] = '%' . $search . '%';
             $params['q3'] = '%' . $search . '%';

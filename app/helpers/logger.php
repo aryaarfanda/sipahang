@@ -27,6 +27,11 @@ function app_log(string $level, string $message, array $context = []): void
         $safeContext ? ' ' . json_encode($safeContext, JSON_UNESCAPED_UNICODE) : ''
     );
 
+    if (getenv('VERCEL') || getenv('VERCEL_ENV')) {
+        error_log(rtrim($line));
+        return;
+    }
+
     $file = $logDir . '/app-' . date('Y-m-d') . '.log';
     @file_put_contents($file, $line, FILE_APPEND | LOCK_EX);
 }

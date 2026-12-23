@@ -6,7 +6,7 @@ class RegressionResult extends Model
 {
     public function save(int $runId, array $result): int
     {
-        $stmt = $this->db->prepare(
+        return $this->insertAndGetId(
             'INSERT INTO tb_regresi_results
                 (id_run, konstanta, koefisien_inflasi, koefisien_solar,
                  nilai_r2, adjusted_r2, nilai_f, p_value_f,
@@ -16,25 +16,25 @@ class RegressionResult extends Model
                 (:id_run, :konstanta, :koefisien_inflasi, :koefisien_solar,
                  :nilai_r2, :adjusted_r2, :nilai_f, :p_value_f,
                  :nilai_t_inflasi, :p_value_inflasi, :nilai_t_solar, :p_value_solar,
-                 :diagnostics, :interpretasi)'
+                 :diagnostics, :interpretasi)',
+            [
+                'id_run' => $runId,
+                'konstanta' => $result['konstanta'],
+                'koefisien_inflasi' => $result['koefisien_inflasi'],
+                'koefisien_solar' => $result['koefisien_solar'],
+                'nilai_r2' => $result['nilai_r2'],
+                'adjusted_r2' => $result['adjusted_r2'],
+                'nilai_f' => $result['nilai_f'],
+                'p_value_f' => $result['p_value_f'],
+                'nilai_t_inflasi' => $result['nilai_t_inflasi'],
+                'p_value_inflasi' => $result['p_value_inflasi'],
+                'nilai_t_solar' => $result['nilai_t_solar'],
+                'p_value_solar' => $result['p_value_solar'],
+                'diagnostics' => json_encode($result['diagnostics'] ?? [], JSON_UNESCAPED_UNICODE),
+                'interpretasi' => $result['interpretasi'] ?? '',
+            ],
+            'id_regresi'
         );
-        $stmt->execute([
-            'id_run' => $runId,
-            'konstanta' => $result['konstanta'],
-            'koefisien_inflasi' => $result['koefisien_inflasi'],
-            'koefisien_solar' => $result['koefisien_solar'],
-            'nilai_r2' => $result['nilai_r2'],
-            'adjusted_r2' => $result['adjusted_r2'],
-            'nilai_f' => $result['nilai_f'],
-            'p_value_f' => $result['p_value_f'],
-            'nilai_t_inflasi' => $result['nilai_t_inflasi'],
-            'p_value_inflasi' => $result['p_value_inflasi'],
-            'nilai_t_solar' => $result['nilai_t_solar'],
-            'p_value_solar' => $result['p_value_solar'],
-            'diagnostics' => json_encode($result['diagnostics'] ?? [], JSON_UNESCAPED_UNICODE),
-            'interpretasi' => $result['interpretasi'] ?? '',
-        ]);
-        return (int) $this->db->lastInsertId();
     }
 
     public function findByRunId(int $runId): ?array

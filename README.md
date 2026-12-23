@@ -69,6 +69,24 @@ Atau klik dua kali `start-python.bat`.
 
 ---
 
+## Deploy ke Vercel + Supabase (PostgreSQL)
+
+Repositori ini sudah dilengkapi **Vercel Services** (`vercel.json` + 2 `Dockerfile.vercel` untuk PHP 8.2 dan Python 3.12) serta dukungan **dual-driver** (`mysql` untuk XAMPP lokal, `pgsql` untuk Supabase PostgreSQL).
+
+1. **Siapkan database Supabase** (project baru `sipahang`, region `ap-southeast-1`):
+   - Jalankan [`database/schema_postgres.sql`](./database/schema_postgres.sql) (11 tabel + index FK + trigger `updated_at` + **RLS aktif di semua tabel**).
+   - Jalankan [`database/seed_postgres.sql`](./database/seed_postgres.sql) (5 komoditas penelitian).
+   - Impor [`database/raw/inflasi_aceh_bps_2014_2025.csv`](./database/raw/inflasi_aceh_bps_2014_2025.csv) & [`database/raw/harga_biosolar_pertamina_2020_2026.csv`](./database/raw/harga_biosolar_pertamina_2020_2026.csv).
+   - Buat akun admin dengan `scripts/create_admin.php --username=admin --password="<PASSWORD_KUAT>"` (setelah mengisi `.env` Supabase).
+2. **Import repo ke Vercel** (`vercel.com/new` → pilih `aryaarfanda/sipahang`).
+3. **Set Environment Variables** di Vercel Dashboard *(jangan isi `PYTHON_API_URL` manual — otomatis disuntikkan oleh service binding)*:
+   - `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://<domain>.vercel.app`
+   - `PYTHON_API_TOKEN=<string-acak-panjang>`
+   - `DB_DRIVER=pgsql`, `DB_HOST=<supavisor-pooler-host>`, `DB_PORT=6543` *(Transaction Pooler IPv4; `PDO::ATTR_EMULATE_PREPARES` aktif otomatis)*, `DB_NAME=postgres`, `DB_USER=postgres.<project-ref>`, `DB_PASS=<db-password>`, `DB_SSLMODE=require`, `SESSION_DRIVER=database`
+4. Pilih **Function Region: Singapore (`sin1`)** agar sejajar dengan Supabase `ap-southeast-1`.
+
+---
+
 ## Dokumentasi Perencanaan
 
 Seluruh dokumen BRD, PRD, Arsitektur, Database, Styling, dan Implementation Blueprint tersedia di folder [`project-documentation/`](./project-documentation/README.md).

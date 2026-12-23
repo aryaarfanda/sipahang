@@ -10,6 +10,7 @@ return [
     'url' => rtrim((string) Env::get('APP_URL', 'http://localhost/sipahang/public'), '/'),
     'timezone' => Env::get('APP_TIMEZONE', 'Asia/Jakarta'),
     'session_name' => Env::get('SESSION_NAME', 'sipahang_session'),
+    'session_driver' => strtolower((string) Env::get('SESSION_DRIVER', (getenv('VERCEL') || getenv('VERCEL_ENV')) ? 'database' : 'file')),
     'session_lifetime' => Env::getInt('SESSION_LIFETIME', 7200),
     'max_upload_mb' => Env::getInt('MAX_UPLOAD_MB', 5),
     'python' => [

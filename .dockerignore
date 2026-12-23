@@ -1,0 +1,16 @@
+.git
+.env
+.env.*
+!.env.example
+python-service
+project-documentation
+scripts
+storage/logs/*.log
+storage/temporary/*
+!storage/logs/.gitkeep
+!storage/temporary/.gitkeep
+start-python.bat
+README.md
+*.log
+*.md
+
