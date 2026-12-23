@@ -1,8 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "services",
   "services": {
     "web": {
+      "framework": "container",
       "runtime": "container",
       "root": ".",
       "entrypoint": "Dockerfile.vercel",
@@ -16,6 +16,7 @@
       ]
     },
     "python-api": {
+      "framework": "container",
       "runtime": "container",
       "root": "python-service",
       "entrypoint": "Dockerfile.vercel"
@@ -30,4 +31,3 @@
     }
   ]
 }
-
